@@ -254,6 +254,26 @@
       display: block;
     }
 
+    @media (max-width: 640px) {
+      .responsive-video-frame iframe,
+      .showreel-stage iframe {
+        width: 150%;
+        height: 150%;
+        transform: scale(0.6667);
+        transform-origin: top left;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .responsive-video-frame iframe,
+      .showreel-stage iframe {
+        width: 200%;
+        height: 200%;
+        transform: scale(0.5);
+        transform-origin: top left;
+      }
+    }
+
     .showreel-stage:hover,
     .showreel-stage:focus-visible {
       transform: translateY(-3px);
@@ -512,8 +532,8 @@
        [NAVBAR] — Top Sticky Navigation & Theme Switcher
        ========================================================= -->
   <header class="sticky top-0 z-40 border-b hairline-border backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-canvas) 86%, transparent);">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="heading-text font-bold tracking-tight text-sm sm:text-base flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="heading-text font-bold tracking-tight text-xs sm:text-base flex items-center gap-2 min-w-0">
         <img
           id="brand-logo-img"
           src="https://drive.google.com/thumbnail?id=12FY70UsrRetDG1KHf6J_I3sAPIP1DU_b&sz=w240"
@@ -523,7 +543,7 @@
           onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://lh3.googleusercontent.com/d/12FY70UsrRetDG1KHf6J_I3sAPIP1DU_b=s240';}else{this.style.display='none';document.getElementById('brand-logo-fallback').classList.remove('hidden');}"
         />
         <span id="brand-logo-fallback" class="hidden w-2.5 h-2.5 rounded-full bg-[#FCFF00] shadow-[0_0_10px_#FCFF00]"></span>
-        <span id="brand-name-text">Royal ( Swan Yee Aung )</span>
+        <span id="brand-name-text" class="truncate">Royal ( Swan Yee Aung )</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider muted-text">
@@ -535,7 +555,7 @@
         <a href="#contact" class="hover:text-[var(--text-heading)] transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Light / Dark Mode Toggle Button -->
         <button id="theme-toggle" type="button" aria-label="Toggle color theme"
           class="p-2.5 rounded-lg border hairline-border hover:border-[#FCFF00] transition-colors flex items-center justify-center cursor-pointer"
@@ -558,7 +578,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
 
     <!-- =========================================================
          [HERO SPLIT] — Headline, Bio, Toolchain & Portrait Photo
@@ -666,21 +686,19 @@
 
       <!-- Showreel Interactive Frame -->
       <div id="open-showreel-modal" role="button" tabindex="0"
-        class="showreel-stage group relative w-full rounded-2xl overflow-hidden surface-card visual-grid-bg cursor-pointer flex flex-col justify-between">
+        class="showreel-stage group relative w-full rounded-2xl overflow-hidden surface-card visual-grid-bg cursor-pointer">
 
-        <!-- Pre-Mounted Drive Video Player (Receives the very first click directly so playback starts in 1 click) -->
+        <!-- Pre-Mounted Drive Video Player (Receives click directly so playback starts cleanly) -->
         <div id="showreel-inline-player" class="absolute inset-0 z-10 bg-black">
           <iframe
             id="showreel-iframe"
             src="https://drive.google.com/file/d/1Zr6jgGHR6FgJe-7_dxGxGOTHniYHbxPR/preview"
             title="Royal 2022–2026 Editing & Motion Showreel"
-            class="w-full h-full border-0"
-            sandbox="allow-scripts allow-same-origin allow-presentation"
             allow="autoplay; fullscreen"
             allowfullscreen>
           </iframe>
           <!-- Shield over Google Drive's top-right pop-out icon so clicks never open Drive -->
-          <div class="absolute top-0 right-0 w-16 h-16 z-30 bg-transparent" aria-hidden="true"></div>
+          <div class="absolute top-0 right-0 w-14 h-14 z-30 bg-transparent" aria-hidden="true"></div>
           <!-- Replay Button (Shown once playing) -->
           <button id="replay-showreel-btn" type="button" aria-label="Replay showreel"
             class="hidden absolute top-3 left-3 z-30 px-3 py-1.5 rounded-lg text-xs font-mono bg-black/80 text-white border border-white/15 hover:border-[#FCFF00] hover:text-[#FCFF00] backdrop-blur-md transition-colors items-center gap-1.5 cursor-pointer">
@@ -730,47 +748,6 @@
 
           <!-- Bottom Balance Spacer -->
           <div class="relative z-10 h-1 sm:h-2" aria-hidden="true"></div>
-        </div>
-
-        <!-- Translucent Thumbnail & Play Cover -->
-        <div id="showreel-cover-overlay" class="absolute inset-0 z-20 flex flex-col justify-between p-6 sm:p-10 transition-opacity duration-300">
-          <!-- Video Thumbnail Backdrop with Slight Darkness -->
-          <div id="showreel-thumb-wrap" class="absolute inset-0 z-0 overflow-hidden bg-black/75">
-            <img
-              id="showreel-thumbnail"
-              src="https://drive.google.com/thumbnail?id=1Zr6jgGHR6FgJe-7_dxGxGOTHniYHbxPR&sz=w1600"
-              referrerpolicy="no-referrer"
-              alt="2022–2026 Editing & Motion Showreel Thumbnail"
-              class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
-              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://lh3.googleusercontent.com/d/1Zr6jgGHR6FgJe-7_dxGxGOTHniYHbxPR=s1600';}else{this.style.display='none';}"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/55"></div>
-          </div>
-
-          <!-- Top Metadata Bar -->
-          <div class="relative z-10 flex items-center justify-between text-xs font-mono">
-            <span class="px-2.5 py-1 rounded bg-black/80 text-[#FCFF00] border border-[#FCFF00]/30 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#FCFF00] animate-pulse"></span>
-              REEL_MASTER // 2022–2026
-            </span>
-            <span class="text-white/80 hidden sm:inline">PREMIERE PRO • AFTER EFFECTS • PHOTOSHOP</span>
-          </div>
-
-          <!-- Center Play Button -->
-          <div class="relative z-10 my-auto flex flex-col items-center text-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full accent-btn flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-              <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-            </div>
-            <div>
-              <p class="text-white font-bold text-lg sm:text-xl drop-shadow">Play Showreel</p>
-              <p id="showreel-caption-text" class="text-xs font-mono text-white/80 mt-1">Click to Reveal Player • Esports Velocity • Kinetic Typography</p>
-            </div>
-          </div>
-
-          <!-- Bottom Balance Spacer -->
-          <div class="relative z-10 h-2" aria-hidden="true"></div>
         </div>
 
         <!-- Hover Light Sweep -->
@@ -1118,8 +1095,8 @@
   </div>
 
   <!-- Case Study & Showreel Modal -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div id="detail-modal-panel" class="relative w-full max-w-2xl rounded-2xl surface-card p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6 transition-all">
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div id="detail-modal-panel" class="relative w-full max-w-2xl rounded-2xl surface-card p-4 sm:p-8 max-h-[92vh] overflow-y-auto space-y-5 sm:space-y-6 transition-all">
       <div class="flex items-start justify-between gap-4 border-b hairline-border pb-4">
         <div>
           <span id="modal-category" class="text-xs font-mono uppercase px-2.5 py-1 rounded accent-pill">CATEGORY</span>
@@ -1596,11 +1573,10 @@
           <iframe
             src="${videoEmbed}"
             title="${proj.title}"
-            sandbox="allow-scripts allow-same-origin allow-presentation"
             allow="autoplay; fullscreen"
             allowfullscreen>
           </iframe>
-          <div class="absolute top-0 right-0 w-16 h-16 z-20 bg-transparent" aria-hidden="true"></div>
+          <div class="absolute top-0 right-0 w-14 h-14 z-20 bg-transparent" aria-hidden="true"></div>
         </div>
         <p class="muted-text">${proj.summary}</p>
         <div class="p-4 rounded-xl border hairline-border space-y-2" style="background-color: var(--bg-canvas);">
@@ -1699,7 +1675,7 @@
       triggerPixelRipple();
 
       if (forceReload) {
-        iframe.src = SHOWREEL_DRIVE_EMBED_URL;
+        iframe.src = resolveShowreelEmbedUrl(PORTFOLIO_CONFIG.showreel.driveVideoLink, true);
       }
 
       coverOverlay.classList.add("opacity-0", "pointer-events-none");
