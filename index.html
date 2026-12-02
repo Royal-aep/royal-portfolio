@@ -76,9 +76,52 @@
 
     body {
       background-color: var(--bg-canvas);
+      background-image:
+        /* Radial spotlight & edge fade so content stays ultra-legible */
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(252, 255, 0, 0.045) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 45%, var(--bg-canvas) 100%),
+        /* Precision crosshair (+) nodes at 144px major intersections */
+        radial-gradient(circle at 0 0, rgba(13, 13, 13, 0.24) 1.25px, transparent 1.35px),
+        /* Major 144px timeline frame lines */
+        linear-gradient(to right, rgba(0, 0, 0, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.075) 1px, transparent 1px),
+        /* Minor 36px sub-frame ticks */
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size:
+        100% 100%,
+        100% 100%,
+        144px 144px,
+        144px 144px,
+        144px 144px,
+        36px 36px,
+        36px 36px;
+      background-position:
+        top center,
+        center center,
+        top center,
+        top center,
+        top center,
+        top center,
+        top center;
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-image:
+        /* Subtle #FCFF00 top studio glow & edge vignette */
+        radial-gradient(ellipse 85% 50% at 50% 0%, rgba(252, 255, 0, 0.055) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 45%, var(--bg-canvas) 100%),
+        /* Precision #FCFF00 anchor dots at 144px major intersections */
+        radial-gradient(circle at 0 0, rgba(252, 255, 0, 0.26) 1.25px, transparent 1.4px),
+        /* Major 144px timeline frame lines */
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        /* Minor 36px sub-frame subdivisions */
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
     }
 
     h1, h2, h3, h4, .heading-text {
